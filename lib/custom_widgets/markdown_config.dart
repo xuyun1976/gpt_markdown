@@ -775,8 +775,6 @@ class GptMarkdownConfig {
     this.autolink = true,
     this.autolinkSchemes = const <String>{},
     this.scope = MarkdownScope.content,
-    this.attachment,
-    this.placeholderBuilder,
     this.html = true,
     this.htmlTags,
   });
@@ -1015,9 +1013,6 @@ class GptMarkdownConfig {
 
   /// The table builder.
   final TableBuilder? tableBuilder;
-
-  final dynamic attachment;
-  final PlaceholderBuilder? placeholderBuilder;
 
   /// A copy of the configuration with the specified parameters.
   GptMarkdownConfig copyWith({

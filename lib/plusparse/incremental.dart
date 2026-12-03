@@ -66,6 +66,7 @@ class _IncrementalMdView extends StatefulWidget {
     this.blockAnimationCurve = Curves.easeOut,
     this.holdMathDollars = false,
     this.definitions,
+    this.tailing,
   });
 
   final String text;
@@ -97,6 +98,7 @@ class _IncrementalMdView extends StatefulWidget {
   /// when [text] is only part of it — [SliverGptMarkdown] renders one view
   /// per segment. Null collects them from [text].
   final MarkdownDefinitions? definitions;
+  final List<Widget>? tailing;
 
   @override
   State<_IncrementalMdView> createState() => _IncrementalMdViewState();
@@ -975,6 +977,21 @@ class _IncrementalMdViewState extends State<_IncrementalMdView>
     // Exactly the characters still mid-entrance; everything behind them is
     // finished and its segment can hand back its cached settled widget.
     final settledBelow = fading ? _engine.fadingFrom : revealed;
+
+    // 是否在行内追加 tailing
+    final isLast = index == _segments.length - 1;
+
+    if (isLast && widget.tailing != null) {
+      for (Widget widget in widget.tailing!) {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: widget,
+          ),
+        );
+      }
+    }
+
     final Widget paragraph;
     if (end <= settledBelow) {
       paragraph = _settled[(index, segment)] ??= _paragraph(spans);

@@ -189,8 +189,6 @@ class GptMarkdown extends StatelessWidget {
       'Will be removed in 2.0.0.',
     )
     this.incremental = true,
-    this.attachment,
-    this.placeholderBuilder,
     this.tailing,
   });
 
@@ -671,8 +669,6 @@ class GptMarkdown extends StatelessWidget {
 
   /// The easing [blockAnimation] plays on.
   final Curve blockAnimationCurve;
-  final dynamic attachment;
-  final PlaceholderBuilder? placeholderBuilder;
   final List<Widget>? tailing;
 
   /// A method to remove extra lines inside block LaTeX.
@@ -777,8 +773,6 @@ class GptMarkdown extends StatelessWidget {
       autolink: autolink,
       autolinkSchemes: autolinkSchemes,
       tableBuilder: tableBuilder,
-      attachment: attachment,
-      placeholderBuilder: placeholderBuilder,
       html: html,
       htmlTags: htmlTags,
     );
@@ -834,6 +828,7 @@ class GptMarkdown extends StatelessWidget {
             blockAnimationDuration: blockAnimationDuration,
             blockAnimationCurve: blockAnimationCurve,
             holdMathDollars: dollarsAreMath,
+            tailing: tailing,
           ),
         ),
       );
